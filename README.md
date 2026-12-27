@@ -9,6 +9,7 @@
   [![Version](https://img.shields.io/badge/version-1.0.0-0D9488)](#getting-started)
   [![Network](https://img.shields.io/badge/network-none-0F766E)](#privacy-first-by-design)
   [![Language](https://img.shields.io/badge/language-Java-ED8B00)](#built-with)
+  [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
   A calm, private money manager for tracking everyday spending, planning budgets, and reaching savings goals.
 </div>
@@ -125,6 +126,12 @@ hysabkytab/
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
+
+## License
+
+Hysab Kytab is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version**.
+
+See [LICENSE](LICENSE) for the full license text.
 
 ## Contributing
 
