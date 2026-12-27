@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="20.0dp" android:layout_marginRight="10.0dp" android:layout_marginBottom="10.0dp">
+            <ImageView android:layout_width="25.0dp" android:layout_height="25.0dp" android:layout_margin="10.0dp" android:src="@drawable/delete_bin2x" android:tint="@color/deleteAccount" />
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="25.0sp" android:textColor="@color/deleteAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:text="Delete Account" />
+        </LinearLayout>
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:layout_marginRight="20.0dp" android:text="Deleting your account will remove all your data from our database and you will not be able to access it again." />
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30.0dp" android:layout_marginTop="20.0dp" android:layout_marginRight="30.0dp">
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:id="@id/list1_li" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/list_delete_li" />
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:id="@id/delete_account_bullet_one" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/list_delete" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="30.0dp" android:layout_marginTop="10.0dp" android:layout_marginRight="30.0dp">
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:id="@id/list2_li" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/list_delete2_li" />
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:id="@id/delete_account_bullet_two" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/list_delete2" />
+        </LinearLayout>
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0dp" android:textColor="#3a3a3a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:layout_marginTop="30.0dp" android:layout_marginRight="20.0dp" android:text="If you’re sure about deleting your account you can continue by pressing the button below" />
+        <com.iamfaizankhalid.hysabkytab.components.GradientButton android:textColor="#d80011" android:gravity="center" android:id="@id/btn_action" android:background="#fffdd1d1" android:paddingTop="@dimen/marginFifteen" android:paddingBottom="@dimen/marginFifteen" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="50.0dp" android:layout_marginTop="30.0dp" android:layout_marginRight="50.0dp" android:text="delete account" android:textAllCaps="true" android:backgroundTint="#fdd1d2" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

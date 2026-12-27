@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="@color/background_color" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fab="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.tabs.TabLayout android:id="@id/tab_layout" android:background="@drawable/toolbar_gradient" android:paddingBottom="@dimen/marginTen" android:layout_width="match_parent" android:layout_height="wrap_content" fab:tabGravity="center" fab:tabIndicatorHeight="0.0dp" fab:tabPaddingBottom="-1.0dp" fab:tabPaddingEnd="-1.0dp" fab:tabPaddingStart="-1.0dp" fab:tabPaddingTop="-1.0dp" />
+    <FrameLayout android:id="@id/content" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/tab_layout" />
+</RelativeLayout>

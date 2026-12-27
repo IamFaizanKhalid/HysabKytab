@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@id/tv_tab_name" android:background="@drawable/round_corners_transperant" android:padding="@dimen/marginFive" android:layout_width="80.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFive" android:text="Income" />
+</LinearLayout>

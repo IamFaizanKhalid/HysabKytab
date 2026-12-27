@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/white" android:padding="@dimen/marginTen" android:layout_width="200.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginTen" android:layout_marginTop="@dimen/marginTen"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.iamfaizankhalid.hysabkytab.components.CustomImageView android:id="@id/iv_flyer_image" android:layout_width="match_parent" android:layout_height="120.0dp" android:src="@drawable/placeholder" />
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="16.0sp" android:id="@id/tv_flyer_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFifteen" android:layout_marginTop="@dimen/marginTen" android:text="Carrefour" android:layout_below="@id/iv_flyer_image" />
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="14.0sp" android:textColor="@color/hk_grey" android:id="@id/tv_flyer_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFifteen" android:layout_marginTop="@dimen/marginFive" android:text="3 flyer" android:layout_below="@id/tv_flyer_name" />
+        <ImageView android:layout_width="15.0dp" android:layout_height="15.0dp" android:layout_marginRight="@dimen/marginFive" android:src="@drawable/ic_love_selected" android:tint="@color/gray" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/cab_detail_root_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="3.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="14.0sp" android:id="@id/tv_product_name" android:padding="@dimen/paddingTen" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Moto" android:layout_weight="1.0" />
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="14.0sp" android:gravity="center" android:id="@id/tv_product_cost" android:padding="@dimen/paddingTen" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Rs 50 - 80" android:layout_weight="1.0" />
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="14.0sp" android:gravity="center" android:id="@id/tv_product_time" android:padding="@dimen/paddingTen" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="2 min" android:layout_weight="1.0" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

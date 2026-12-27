@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/marginTen">
+        <RelativeLayout android:padding="@dimen/marginTen" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:textSize="16.0sp" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/marginFifteen" android:text="Stores and offer near you" />
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textColor="@color/hk_grey" android:id="@id/location_permission_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/marginFifteen" android:text="Turn on your location. Just one tap and you can keep yourself updated about the best offers in town!" android:layout_below="@id/tv_title" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/location_permission_message">
+                <ImageView android:id="@id/iv_image" android:layout_width="100.0dp" android:layout_height="100.0dp" android:src="@drawable/placeholder" />
+                <com.iamfaizankhalid.hysabkytab.components.GradientButton android:textColor="@color/white" android:layout_gravity="center_vertical" android:padding="@dimen/marginTen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TURN ON LOCATION" android:layout_toRightOf="@id/iv_image" android:layout_below="@id/location_permission_message" />
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:textSize="16.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFifteen" android:layout_marginTop="@dimen/marginFifteen" android:text="Recommended offers" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_recommended_offers" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:textSize="16.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFifteen" android:layout_marginTop="@dimen/marginFifteen" android:text="Discounts from your banks" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_bank_deal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:drawable="@drawable/dialog_background" android:insetLeft="15.0dp" android:insetRight="15.0dp" android:insetBottom="15.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

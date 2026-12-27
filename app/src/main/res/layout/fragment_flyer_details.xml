@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="#fff9f9f9" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:textSize="16.0sp" android:id="@id/tv_flyer_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginTen" android:layout_marginTop="@dimen/marginTwenty" android:text="0 flyers" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_flyer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/tv_flyer_count" />
+    <ProgressBar android:id="@id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" />
+</RelativeLayout>

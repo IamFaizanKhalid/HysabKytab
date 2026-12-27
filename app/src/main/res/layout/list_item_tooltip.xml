@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/colorPrimaryDark" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/textview" android:layout_width="200.0dp" android:layout_height="wrap_content" android:text="text" />
+    <ImageView android:id="@id/dismiss_button" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_margin="8.0dp" android:src="@mipmap/ic_launcher" />
+</LinearLayout>

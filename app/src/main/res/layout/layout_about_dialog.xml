@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:textSize="18.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginTen" android:layout_marginTop="@dimen/marginTen" android:text="About" />
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/marginTen" android:text="@string/about_dialog_desc" />
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:id="@id/tv_version_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginTen" android:text="Version name" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginTen" android:text="Hysab Kytab" />
+        <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratBold android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Private, on-device money manager" />
+    </LinearLayout>
+</LinearLayout>

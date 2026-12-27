@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/marginTen"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/sports_list_icon" android:background="@drawable/round_corners" android:layout_width="25.0dp" android:layout_height="25.0dp" android:layout_marginTop="8.0dp" android:src="@drawable/flight" android:layout_marginStart="8.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/marginTen" android:text="FOOTBALL" android:layout_toRightOf="@id/sports_list_icon" android:layout_centerVertical="true" android:layout_marginStart="15.0dp" app:layout_constraintStart_toEndOf="@id/sports_list_icon" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textStyle="bold" android:id="@id/tv" android:background="@drawable/round_corners" android:paddingLeft="@dimen/paddingTen" android:paddingTop="@dimen/paddingFive" android:paddingRight="@dimen/paddingTen" android:paddingBottom="@dimen/paddingFive" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/marginTen" android:text="22" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:backgroundTint="@color/gray" />
+    <View android:background="@color/gray" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="@dimen/marginFifteen" android:layout_below="@id/sports_list_icon" />
+</RelativeLayout>

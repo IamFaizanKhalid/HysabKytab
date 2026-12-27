@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="@color/colorPrimaryDark" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_width="110.0dp" android:layout_height="110.0dp" android:src="@mipmap/hk_app_icon" android:layout_centerInParent="true" />
+</RelativeLayout>

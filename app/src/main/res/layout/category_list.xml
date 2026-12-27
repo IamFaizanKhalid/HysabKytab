@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/lnCover" android:background="@drawable/selected_item" android:paddingRight="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/category_list_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" app:srcCompat="@android:drawable/ic_lock_lock" />
+    <TextView android:textSize="17.0sp" android:textColor="@android:color/black" android:gravity="center_horizontal" android:id="@id/textView_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dp" android:layout_marginTop="8.0dp" android:text="TextView" android:layout_below="@id/category_list_icon" />
+</RelativeLayout>

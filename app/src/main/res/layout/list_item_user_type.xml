@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_main" android:padding="@dimen/marginFive" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/marginTen"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.hdodenhof.circleimageview.CircleImageView android:layout_gravity="center" android:id="@id/iv_user_image" android:layout_width="80.0dp" android:layout_height="80.0dp" android:src="@drawable/housewife" />
+    <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:id="@id/tv_user_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Professional" />
+</LinearLayout>

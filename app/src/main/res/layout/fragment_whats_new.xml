@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="350.0dp" android:weightSum="6.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center|top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/new_icon_final" />
+    <LinearLayout android:orientation="vertical" android:padding="@dimen/paddingTen" android:layout_width="match_parent" android:layout_height="450.0dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="20.0sp" android:layout_gravity="center" android:id="@id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/marginTwenty" android:text="Saving Planner" />
+            <ImageView android:layout_gravity="center" android:id="@id/iv_pic" android:layout_width="100.0dp" android:layout_height="100.0dp" android:layout_marginTop="@dimen/marginTwenty" android:src="@drawable/announcement_achievment" />
+            <View android:background="@color/gray" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="@dimen/marginTen" />
+            <com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="14.0sp" android:gravity="center" android:id="@id/tv_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/marginTen" android:text="Dream of going on a vacation? Or buying the new iPhone X? Hysab Kytab now helps you create and achieve your saving goals with this all-new feature!" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

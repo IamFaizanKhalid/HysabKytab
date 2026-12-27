@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.iamfaizankhalid.hysabkytab.components.custom_fonts.CustomTextViewMontserratRegular android:textSize="15.0sp" android:textColor="@color/hk_black" android:gravity="left" android:paddingLeft="@dimen/marginFive" android:paddingRight="@dimen/marginFive" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/marginFive"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
