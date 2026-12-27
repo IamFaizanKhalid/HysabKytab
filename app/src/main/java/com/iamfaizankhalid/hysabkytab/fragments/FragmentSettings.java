@@ -1,5 +1,6 @@
 package com.iamfaizankhalid.hysabkytab.fragments;
 
+import com.iamfaizankhalid.hysabkytab.BuildConfig;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -115,7 +116,7 @@ public class FragmentSettings extends BaseFragment implements View.OnClickListen
             super.onPostExecute(file);
             this.asyncProgressDialog.dismiss();
             if (Build.VERSION.SDK_INT >= 30) {
-                FragmentSettings.this.uri = FileProvider.getUriForFile(BaseActivity.getAppContext(), "com.iamfaizankhalid.hysabkytab.provider", file);
+                FragmentSettings.this.uri = FileProvider.getUriForFile(BaseActivity.getAppContext(), BuildConfig.APPLICATION_ID + ".provider", file);
             } else {
                 FragmentSettings.this.uri = Uri.fromFile(file);
             }

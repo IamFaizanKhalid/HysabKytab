@@ -61,12 +61,12 @@
                 <data android:mimeType="*/*"/>
             </intent-filter>
         </activity>
-        <provider android:authorities="com.iamfaizankhalid.hysabkytab.localstorage.documents" android:enabled="@bool/use_provider" android:exported="true" android:grantUriPermissions="true" android:name="com.iamfaizankhalid.hysabkytab.helper.filebrowser.ianhanniballake.localstorage.LocalStorageProvider" android:permission="android.permission.MANAGE_DOCUMENTS">
+        <provider android:authorities="${applicationId}.localstorage.documents" android:enabled="@bool/use_provider" android:exported="true" android:grantUriPermissions="true" android:name="com.iamfaizankhalid.hysabkytab.helper.filebrowser.ianhanniballake.localstorage.LocalStorageProvider" android:permission="android.permission.MANAGE_DOCUMENTS">
             <intent-filter>
                 <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
             </intent-filter>
         </provider>
-        <provider android:authorities="com.iamfaizankhalid.hysabkytab.provider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+        <provider android:authorities="${applicationId}.provider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths"/>
         </provider>
         <receiver android:enabled="true" android:exported="false" android:name="com.iamfaizankhalid.hysabkytab.receiver.AutoBackupReceiver">

@@ -1,5 +1,6 @@
 package com.iamfaizankhalid.hysabkytab.utilities;
 
+import com.iamfaizankhalid.hysabkytab.BuildConfig;
 import android.content.ContentValues;
 import android.content.Context;
 import android.net.Uri;
@@ -176,7 +177,7 @@ public class ExcelExporter {
             }
         }
         try {
-            Uri uri = Build.VERSION.SDK_INT >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), "com.iamfaizankhalid.hysabkytab.provider", target) : Uri.fromFile(target);
+            Uri uri = Build.VERSION.SDK_INT >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), BuildConfig.APPLICATION_ID + ".provider", target) : Uri.fromFile(target);
             Utils.shareFileViaEmail(uri, context);
         } catch (Exception exportException) {
         }

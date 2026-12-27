@@ -1,5 +1,6 @@
 package com.iamfaizankhalid.hysabkytab.fragments.ledger;
 
+import com.iamfaizankhalid.hysabkytab.BuildConfig;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
@@ -242,7 +243,7 @@ public class FragmentTransactionDetail extends BaseFragment implements View.OnCl
             } catch (Exception exception) {
                 exception.printStackTrace();
             }
-            transactionDetailIntent.setDataAndType(Build.VERSION.SDK_INT >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), "com.iamfaizankhalid.hysabkytab.provider", file) : Uri.fromFile(file), "image/*");
+            transactionDetailIntent.setDataAndType(Build.VERSION.SDK_INT >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), BuildConfig.APPLICATION_ID + ".provider", file) : Uri.fromFile(file), "image/*");
             transactionDetailIntent.addFlags(1);
             startActivity(transactionDetailIntent);
         } catch (Exception unused) {
@@ -364,7 +365,7 @@ public class FragmentTransactionDetail extends BaseFragment implements View.OnCl
             }
             File transactionDetailFile = new File(file, "/" + UUID.randomUUID().toString().replaceAll("-", "") + ".jpg");
             this.transactionFile = transactionDetailFile;
-            intent.putExtra("output", sdkInt >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), "com.iamfaizankhalid.hysabkytab.provider", this.transactionFile) : Uri.fromFile(transactionDetailFile));
+            intent.putExtra("output", sdkInt >= 30 ? FileProvider.getUriForFile(BaseActivity.getAppContext(), BuildConfig.APPLICATION_ID + ".provider", this.transactionFile) : Uri.fromFile(transactionDetailFile));
             intent.setFlags(1);
             startActivityForResult(intent, 102);
         }
