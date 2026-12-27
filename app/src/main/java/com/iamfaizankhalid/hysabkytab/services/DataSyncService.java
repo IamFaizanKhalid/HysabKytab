@@ -33,10 +33,6 @@ public class DataSyncService {
         // Remote device validation removed.
     }
 
-    public static void wipeAllData(PrefManager prefManager, String prefText, WebServiceResponseInterface responseHandler) {
-        // Remote wipe disabled: local data is only deleted through the app's own UI.
-    }
-
     public static void cancelPendingRequests() {
         // No in-flight network requests to cancel.
     }

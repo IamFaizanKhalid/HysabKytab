@@ -31,8 +31,6 @@ import com.iamfaizankhalid.hysabkytab.helper.PrefManager;
 import com.iamfaizankhalid.hysabkytab.helper.ToolbarController;
 import com.iamfaizankhalid.hysabkytab.listeners.CountryListener;
 import com.iamfaizankhalid.hysabkytab.listeners.CurrencyListener;
-import com.iamfaizankhalid.hysabkytab.listeners.WebServiceResponseInterface;
-import com.iamfaizankhalid.hysabkytab.services.DataSyncService;
 import com.iamfaizankhalid.hysabkytab.ui.DialogAction;
 import com.iamfaizankhalid.hysabkytab.ui.MaterialDialog;
 import com.iamfaizankhalid.hysabkytab.utilities.DataMaintenanceUtils;
@@ -74,28 +72,6 @@ public class FragmentSettings extends BaseFragment implements View.OnClickListen
         this.prefManager.setUserCountryFlag(countryFlagText);
     };
     private String[] settingsTextArray = {"January", "July"};
-
-    private class WipeAllDataResponseHandler implements WebServiceResponseInterface {
-        private final ProgressDialog progressDialog;
-        private final int resetOption;
-
-        WipeAllDataResponseHandler(ProgressDialog progressDialog, int resetOption) {
-            this.progressDialog = progressDialog;
-            this.resetOption = resetOption;
-        }
-
-        @Override
-        public void onWebServiceError(String errorMessage) {
-            this.progressDialog.dismiss();
-        }
-
-        @Override
-        public <T> T[] onWebServiceResult(T hkbCategory) {
-            this.progressDialog.dismiss();
-            DataMaintenanceUtils.resetAllData(this.resetOption, getActivity());
-            return null;
-        }
-    }
 
     private class ExportExcelTask extends AsyncTask<Void, Void, File> {
 
@@ -302,14 +278,8 @@ public class FragmentSettings extends BaseFragment implements View.OnClickListen
                 }
                 break;
             case R.id.rl_clear_transactions:
-                WipeAllDataDialog wipeAllDataDialog = new WipeAllDataDialog((progressValue, progressDialog) -> {
-                    if (progressValue == 0) {
-                        DataMaintenanceUtils.resetAllData(progressValue, getActivity());
-                    } else {
-                        DataSyncService.wipeAllData(this.prefManager, "", new WipeAllDataResponseHandler(progressDialog, progressValue));
-                    }
-                });
-                wipeAllDataDialog.show(getChildFragmentManager(), "");
+                new WipeAllDataDialog(() -> DataMaintenanceUtils.resetAllData(0, getActivity()))
+                        .show(getChildFragmentManager(), "");
                 break;
             case R.id.rl_country:
                 new DialogCountry(this.countryListener).show(getFragmentManager(), "");
