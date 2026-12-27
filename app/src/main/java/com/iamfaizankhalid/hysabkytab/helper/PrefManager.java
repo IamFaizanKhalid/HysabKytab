@@ -299,6 +299,15 @@ public class PrefManager {
         return Boolean.valueOf(this.preferences.getBoolean(hasRegistered, false));
     }
 
+    public void setHasRegistered(boolean registered) {
+        this.preferencesEditor.putBoolean(hasRegistered, registered);
+        this.preferencesEditor.commit();
+    }
+
+    public boolean hasSavedPreferences() {
+        return !this.preferences.getAll().isEmpty();
+    }
+
     public String getInApp() {
         return this.preferences.getString(inApp, null);
     }

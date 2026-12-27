@@ -71,6 +71,7 @@ public class OnBoardActivity extends AppCompatActivity implements View.OnClickLi
     }
 
     private void openMainActivity() {
+        new PrefManager(getApplicationContext()).setHasRegistered(true);
         DataMaintenanceUtils.seedDefaultsIfEmpty(getApplicationContext());
         startActivity(new Intent(getBaseContext(), (Class<?>) MainActivity.class));
         finish();

@@ -3,11 +3,11 @@
 
   # Hysab Kytab
 
-  **Every rupee counts — privately, offline, and on your device.**
+  **Every rupee counts — privately, local-first, and on your device.**
 
   [![Platform](https://img.shields.io/badge/platform-Android%204.4%2B-3DDC84)](#getting-started)
   [![Version](https://img.shields.io/badge/version-1.0.0-0D9488)](#getting-started)
-  [![Network](https://img.shields.io/badge/network-none-0F766E)](#privacy-first-by-design)
+  [![Network](https://img.shields.io/badge/network-update%20checks%20only-0F766E)](#privacy-first-by-design)
   [![Language](https://img.shields.io/badge/language-Java-ED8B00)](#built-with)
   [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -18,9 +18,9 @@
 
 ## What is Hysab Kytab?
 
-Hysab Kytab is a personal-finance app that helps you understand where your money goes and make a plan for what comes next. It is designed to work completely offline: no sign-up, no cloud account, no ads, and no telemetry.
+Hysab Kytab is a personal-finance app that helps you understand where your money goes and make a plan for what comes next. It is local-first: no sign-up, no cloud account, no ads, and no telemetry.
 
-Your records live in a local database on your phone. You stay in control of your data, including when and how you back it up.
+Your records live in a local database on your phone. You stay in control of your data, including when and how you back it up. The only network feature is the optional app-update checker, which reads public release information from GitHub.
 
 > **About the original app**
 >
@@ -55,13 +55,16 @@ Your records live in a local database on your phone. You stay in control of your
 - **🎨 Personalisation**
   Choose your currency, decimal format, and enjoy the calm teal-and-green theme built around the new app icon.
 
+- **⬇️ App updates**
+  Use **About → Check for updates**, or enable **Automatic updates** to check GitHub Releases in the background and download a newer APK when one is available.
+
 ## Privacy first, by design
 
-- **No network permission** — the app cannot connect to the internet.
+- **Update checks only** — internet access is used only to read public release information from GitHub and download an update APK. There is no cloud sync, analytics, advertising, or tracking.
 - **No account or login** — open the app and start tracking.
-- **No analytics, ads, or tracking** — your habits stay yours.
 - **Local storage** — records are kept in an on-device SQLite database.
 - **Backups are voluntary** — nothing leaves your device unless you export or share a file yourself.
+- **Update checks are controllable** — turn off Automatic updates at any time from the About screen.
 
 Because data is stored locally, uninstalling the app or clearing its storage removes your records. Make a backup first if you want to keep them.
 
@@ -140,5 +143,5 @@ Found a bug or have an idea to make Hysab Kytab better? Open an issue or pull re
 ---
 
 <div align="center">
-  <sub>Hysab Kytab · Private, local money management for Android</sub>
+  <sub>Hysab Kytab · Private, local-first money management for Android</sub>
 </div>

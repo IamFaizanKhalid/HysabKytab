@@ -36,6 +36,7 @@ import com.iamfaizankhalid.hysabkytab.helper.CloudBackupHelper;
 import com.iamfaizankhalid.hysabkytab.helper.ImageCompat;
 import com.iamfaizankhalid.hysabkytab.helper.PrefManager;
 import com.iamfaizankhalid.hysabkytab.helper.SyncStatusViews;
+import com.iamfaizankhalid.hysabkytab.helper.UpdateManager;
 import com.iamfaizankhalid.hysabkytab.models.UnsyncedRecordListModel;
 import com.iamfaizankhalid.hysabkytab.models.partner.PartnersResponse;
 import com.iamfaizankhalid.hysabkytab.service.BackupService;
@@ -574,6 +575,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
     protected void onResume() {
         super.onResume();
         BaseActivity.initializeFragmentManager(getSupportFragmentManager(), this);
+        UpdateManager.cleanupAfterInstall(this);
+        UpdateManager.loadReadyIfNeeded(this);
+        UpdateManager.maybeAutoCheck(this);
     }
 
 
