@@ -6,7 +6,7 @@
   **Every rupee counts — privately, local-first, and on your device.**
 
   [![Platform](https://img.shields.io/badge/platform-Android%204.4%2B-3DDC84)](#getting-started)
-  [![Version](https://img.shields.io/badge/version-1.0.0-0D9488)](#getting-started)
+  [![Version](https://img.shields.io/badge/version-1.0.1-0D9488)](#getting-started)
   [![Network](https://img.shields.io/badge/network-update%20checks%20only-0F766E)](#privacy-first-by-design)
   [![Language](https://img.shields.io/badge/language-Java-ED8B00)](#built-with)
   [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
