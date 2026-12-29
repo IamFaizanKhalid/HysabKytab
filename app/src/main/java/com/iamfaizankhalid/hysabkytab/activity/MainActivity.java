@@ -23,7 +23,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.fragment.app.Fragment;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.MutableLiveData;
 import com.google.android.material.navigation.NavigationView;
@@ -34,7 +33,6 @@ import com.iamfaizankhalid.hysabkytab.app.MyApplication;
 import com.iamfaizankhalid.hysabkytab.base.BaseActivity;
 import com.iamfaizankhalid.hysabkytab.dialogs.BackupNoteDialog;
 import com.iamfaizankhalid.hysabkytab.dialogs.SyncedUnsyncedDialog;
-import com.iamfaizankhalid.hysabkytab.fragments.FragmentAbout;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentDashboard;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentInAppNotification;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentPfmDashboard;
@@ -145,8 +143,14 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
         if (version.equals(UpdateManager.postponedVersion(this))) {
             return;
         }
-        Fragment current = getSupportFragmentManager().findFragmentById(R.id.content_frame);
-        if (current instanceof FragmentAbout) {
+        showReadyUpdatePrompt(version);
+    }
+
+    public void showReadyUpdatePrompt(String version) {
+        if (version == null || isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (this.activeUpdateDialog != null && this.activeUpdateDialog.isShowing()) {
             return;
         }
         this.promptedReadyVersion = version;
@@ -650,8 +654,11 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
     protected void onResume() {
         super.onResume();
         BaseActivity.initializeFragmentManager(getSupportFragmentManager(), this);
+        UpdateManager.clearPostponed(this);
+        this.promptedReadyVersion = null;
         UpdateManager.cleanupAfterInstall(this);
         UpdateManager.loadReadyIfNeeded(this);
+        maybePromptReadyUpdate();
         UpdateManager.maybeAutoCheck(this);
         maybeRequestUpdateNotificationPermission();
         this.updatePromptHandler.removeCallbacks(this.updatePromptPoller);

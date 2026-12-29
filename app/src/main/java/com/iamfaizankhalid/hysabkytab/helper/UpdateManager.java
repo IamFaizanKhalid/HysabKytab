@@ -254,6 +254,10 @@ public final class UpdateManager {
         return prefs(context).getString(KEY_POSTPONED, null);
     }
 
+    public static void clearPostponed(Context context) {
+        prefs(context.getApplicationContext()).edit().remove(KEY_POSTPONED).commit();
+    }
+
     public static String currentVersion(Context context) {
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
@@ -356,13 +360,11 @@ public final class UpdateManager {
         }
         cleanupAfterInstall(app);
         Release ready = readyRelease(app);
-        if (ready != null) {
-            if (phase != Phase.READY || !ready.versionName.equals(phaseVersion)) {
-                phase = Phase.READY;
-                phaseVersion = ready.versionName;
-                phaseMessage = null;
-            }
-            return;
+        if (ready != null
+                && (phase != Phase.READY || !ready.versionName.equals(phaseVersion))) {
+            phase = Phase.READY;
+            phaseVersion = ready.versionName;
+            phaseMessage = null;
         }
         long now = System.currentTimeMillis();
         long last = prefs(app).getLong(KEY_LAST_AUTO_CHECK, 0L);
@@ -390,15 +392,11 @@ public final class UpdateManager {
         try {
             CheckResult result = doCheck(app, true, true);
             if (result.type == ResultType.ERROR) {
-                phase = Phase.IDLE;
-                phaseVersion = null;
-                phaseMessage = null;
+                restoreReadyOrIdle(app);
             }
         } catch (Throwable throwable) {
             Log.w(TAG, "Background update check failed", throwable);
-            phase = Phase.IDLE;
-            phaseVersion = null;
-            phaseMessage = null;
+            restoreReadyOrIdle(app);
         } finally {
             busy.set(false);
         }
@@ -423,8 +421,10 @@ public final class UpdateManager {
             } catch (Throwable throwable) {
                 Log.w(TAG, "Update check failed", throwable);
                 String message = friendlyError(throwable);
-                phase = Phase.ERROR;
-                phaseMessage = message;
+                if (!restoreReadyIfAvailable(app)) {
+                    phase = Phase.ERROR;
+                    phaseMessage = message;
+                }
                 result = CheckResult.error(message);
             } finally {
                 busy.set(false);
@@ -471,6 +471,25 @@ public final class UpdateManager {
             }
         }, "hysab-update-download");
         worker.start();
+    }
+
+    private static boolean restoreReadyIfAvailable(Context app) {
+        Release existing = readyRelease(app);
+        if (existing == null) {
+            return false;
+        }
+        phase = Phase.READY;
+        phaseVersion = existing.versionName;
+        phaseMessage = null;
+        return true;
+    }
+
+    private static void restoreReadyOrIdle(Context app) {
+        if (!restoreReadyIfAvailable(app)) {
+            phase = Phase.IDLE;
+            phaseVersion = null;
+            phaseMessage = null;
+        }
     }
 
     private static CheckResult doCheck(Context app, boolean notifyOnReady, boolean respectSkipped) {

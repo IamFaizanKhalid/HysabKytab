@@ -22,6 +22,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import com.iamfaizankhalid.hysabkytab.BuildConfig;
 import com.iamfaizankhalid.hysabkytab.R;
+import com.iamfaizankhalid.hysabkytab.activity.MainActivity;
 import com.iamfaizankhalid.hysabkytab.base.BaseFragment;
 import com.iamfaizankhalid.hysabkytab.helper.ToolbarController;
 import com.iamfaizankhalid.hysabkytab.helper.UpdateManager;
@@ -38,7 +39,6 @@ public class FragmentAbout extends BaseFragment {
     private Switch autoUpdateSwitch;
     private View checkUpdatesRow;
     private AlertDialog activeUpdateDialog;
-    private String promptedReadyVersion;
     private boolean pendingInstall;
     private final Handler updateHandler = new Handler(Looper.getMainLooper());
     private final Runnable updatePoller = new Runnable() {
@@ -48,7 +48,6 @@ public class FragmentAbout extends BaseFragment {
                 return;
             }
             refreshUpdateUi();
-            maybePromptReadyUpdate();
             updateHandler.postDelayed(this, 750L);
         }
     };
@@ -132,24 +131,6 @@ public class FragmentAbout extends BaseFragment {
                 highlighted ? R.color.colorPrimary : R.color.hk_grey));
     }
 
-    private void maybePromptReadyUpdate() {
-        if (UpdateManager.getPhase() != UpdateManager.Phase.READY) {
-            return;
-        }
-        if (this.activeUpdateDialog != null && this.activeUpdateDialog.isShowing()) {
-            return;
-        }
-        String version = UpdateManager.getPhaseVersion();
-        if (version == null || version.equals(this.promptedReadyVersion)) {
-            return;
-        }
-        if (version.equals(UpdateManager.postponedVersion(getActivity()))) {
-            return;
-        }
-        this.promptedReadyVersion = version;
-        showReadyDialog(version);
-    }
-
     private void onCheckUpdatesClicked() {
         Activity activity = getActivity();
         if (activity == null) {
@@ -159,7 +140,6 @@ public class FragmentAbout extends BaseFragment {
         if (UpdateManager.getPhase() == UpdateManager.Phase.READY) {
             String version = UpdateManager.getPhaseVersion();
             if (version != null) {
-                this.promptedReadyVersion = version;
                 showReadyDialog(version);
             }
             return;
@@ -177,7 +157,6 @@ public class FragmentAbout extends BaseFragment {
                     showAvailableDialog(result.release);
                     break;
                 case READY:
-                    this.promptedReadyVersion = result.release.versionName;
                     showReadyDialog(result.release.versionName);
                     break;
                 case UP_TO_DATE:
@@ -221,7 +200,6 @@ public class FragmentAbout extends BaseFragment {
             }
             switch (result.type) {
                 case READY:
-                    this.promptedReadyVersion = result.release.versionName;
                     showReadyDialog(result.release.versionName);
                     break;
                 case ERROR:
@@ -240,6 +218,10 @@ public class FragmentAbout extends BaseFragment {
     private void showReadyDialog(String version) {
         Activity activity = getActivity();
         if (activity == null) {
+            return;
+        }
+        if (activity instanceof MainActivity) {
+            ((MainActivity) activity).showReadyUpdatePrompt(version);
             return;
         }
         AlertDialog dialog = new AlertDialog.Builder(activity)
@@ -330,9 +312,6 @@ public class FragmentAbout extends BaseFragment {
         }
         this.pendingInstall = false;
         UpdateManager.cancelNotification(activity);
-        if (UpdateManager.getPhaseVersion() != null) {
-            this.promptedReadyVersion = UpdateManager.getPhaseVersion();
-        }
         try {
             startActivity(UpdateManager.installIntent(activity));
         } catch (Exception exception) {
