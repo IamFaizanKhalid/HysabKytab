@@ -1,5 +1,6 @@
 package com.iamfaizankhalid.hysabkytab.helper;
 
+import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -15,9 +16,17 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.Xml;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 import com.iamfaizankhalid.hysabkytab.R;
 import com.iamfaizankhalid.hysabkytab.activity.SplashActivity;
 import com.iamfaizankhalid.hysabkytab.receiver.UpdateActionReceiver;
+import com.iamfaizankhalid.hysabkytab.worker.UpdateCheckWorker;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -31,6 +40,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -59,6 +69,8 @@ public final class UpdateManager {
     private static final String KEY_DOWNLOADED = "downloaded_version";
     private static final String KEY_NOTIFIED = "notified_version";
     private static final String KEY_LAST_AUTO_CHECK = "last_auto_check_ms";
+    private static final String KEY_NOTIFICATION_ASKED = "notification_permission_asked";
+    private static final String BACKGROUND_CHECK_WORK = "hysab-daily-update-check";
 
     public static final String EXTRA_VERSION = "com.iamfaizankhalid.hysabkytab.extra.UPDATE_VERSION";
     public static final String ACTION_OPEN_UPDATE = "com.iamfaizankhalid.hysabkytab.action.OPEN_UPDATE";
@@ -179,6 +191,59 @@ public final class UpdateManager {
 
     public static void setAutoUpdateEnabled(Context context, boolean enabled) {
         prefs(context).edit().putBoolean(KEY_AUTO, enabled).commit();
+        syncBackgroundCheckSchedule(context);
+    }
+
+    public static void syncBackgroundCheckSchedule(Context context) {
+        Context app = context.getApplicationContext();
+        if (!isAutoUpdateEnabled(app)) {
+            cancelBackgroundCheck(app);
+            return;
+        }
+        try {
+            Constraints constraints = new Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build();
+            PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
+                    UpdateCheckWorker.class, 1, TimeUnit.DAYS)
+                    .setInitialDelay(1, TimeUnit.DAYS)
+                    .setConstraints(constraints)
+                    .build();
+            WorkManager.getInstance(app).enqueueUniquePeriodicWork(
+                    BACKGROUND_CHECK_WORK, ExistingPeriodicWorkPolicy.KEEP, request);
+        } catch (Throwable throwable) {
+            Log.w(TAG, "Unable to schedule background update check", throwable);
+        }
+    }
+
+    public static void cancelBackgroundCheck(Context context) {
+        try {
+            WorkManager.getInstance(context.getApplicationContext())
+                    .cancelUniqueWork(BACKGROUND_CHECK_WORK);
+        } catch (Throwable throwable) {
+            Log.w(TAG, "Unable to cancel background update check", throwable);
+        }
+    }
+
+    public static boolean shouldRequestNotificationPermission(Context context) {
+        if (Build.VERSION.SDK_INT < 33) {
+            return false;
+        }
+        Context app = context.getApplicationContext();
+        if (!isAutoUpdateEnabled(app)) {
+            return false;
+        }
+        if (ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        return !prefs(app).getBoolean(KEY_NOTIFICATION_ASKED, false);
+    }
+
+    public static void markNotificationPermissionAsked(Context context) {
+        prefs(context.getApplicationContext()).edit()
+                .putBoolean(KEY_NOTIFICATION_ASKED, true)
+                .commit();
     }
 
     public static String skippedVersion(Context context) {
@@ -285,6 +350,7 @@ public final class UpdateManager {
 
     public static void maybeAutoCheck(Context context, boolean force) {
         Context app = context.getApplicationContext();
+        syncBackgroundCheckSchedule(app);
         if (!isAutoUpdateEnabled(app) || busy.get()) {
             return;
         }
@@ -310,6 +376,33 @@ public final class UpdateManager {
     // ---------------------------------------------------------------------------------------------
     // Check and download
     // ---------------------------------------------------------------------------------------------
+
+    /** Runs a silent foreground-style check synchronously on a background worker thread. */
+    public static void runBackgroundCheck(Context context) {
+        final Context app = context.getApplicationContext();
+        if (!isAutoUpdateEnabled(app) || !busy.compareAndSet(false, true)) {
+            return;
+        }
+        prefs(app).edit().putLong(KEY_LAST_AUTO_CHECK, System.currentTimeMillis()).commit();
+        phase = Phase.CHECKING;
+        phaseVersion = null;
+        phaseMessage = null;
+        try {
+            CheckResult result = doCheck(app, true, true);
+            if (result.type == ResultType.ERROR) {
+                phase = Phase.IDLE;
+                phaseVersion = null;
+                phaseMessage = null;
+            }
+        } catch (Throwable throwable) {
+            Log.w(TAG, "Background update check failed", throwable);
+            phase = Phase.IDLE;
+            phaseVersion = null;
+            phaseMessage = null;
+        } finally {
+            busy.set(false);
+        }
+    }
 
     public static void checkForUpdates(Context context, final Callback callback) {
         final Context app = context.getApplicationContext();
@@ -878,6 +971,10 @@ public final class UpdateManager {
         Context app = context.getApplicationContext();
         NotificationManager manager = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) {
+            return;
+        }
+        if (!NotificationManagerCompat.from(app).areNotificationsEnabled()) {
+            Log.i(TAG, "Update notification skipped because notifications are disabled");
             return;
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

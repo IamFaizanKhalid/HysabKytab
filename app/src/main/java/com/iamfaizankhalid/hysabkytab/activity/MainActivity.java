@@ -1,9 +1,11 @@
 package com.iamfaizankhalid.hysabkytab.activity;
 
+import android.Manifest;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -16,9 +18,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.MutableLiveData;
 import com.google.android.material.navigation.NavigationView;
@@ -29,6 +34,7 @@ import com.iamfaizankhalid.hysabkytab.app.MyApplication;
 import com.iamfaizankhalid.hysabkytab.base.BaseActivity;
 import com.iamfaizankhalid.hysabkytab.dialogs.BackupNoteDialog;
 import com.iamfaizankhalid.hysabkytab.dialogs.SyncedUnsyncedDialog;
+import com.iamfaizankhalid.hysabkytab.fragments.FragmentAbout;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentDashboard;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentInAppNotification;
 import com.iamfaizankhalid.hysabkytab.fragments.ledger.FragmentPfmDashboard;
@@ -91,6 +97,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
     private LinearLayout syncStateFailedLinearLayout;
     private CardView cardView;
     private CardView budgetCardView;
+    private static final int REQUEST_UPDATE_NOTIFICATIONS = 102;
+    private static final long UPDATE_PROMPT_INTERVAL_MS = 1000L;
     public static int mainValueInfo = 0;
     public static int mainValueData = 0;
     public static String userNameText = "";
@@ -101,6 +109,73 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
     BackupNoteDialog mainBackupNoteDialog = null;
     int mainValueExtra = 0;
     private SyncStatusViews syncStatusViews;
+    private AlertDialog activeUpdateDialog;
+    private String promptedReadyVersion;
+    private final Handler updatePromptHandler = new Handler(Looper.getMainLooper());
+    private final Runnable updatePromptPoller = new Runnable() {
+        @Override
+        public void run() {
+            maybePromptReadyUpdate();
+            updatePromptHandler.postDelayed(this, UPDATE_PROMPT_INTERVAL_MS);
+        }
+    };
+
+    private void maybeRequestUpdateNotificationPermission() {
+        if (UpdateManager.shouldRequestNotificationPermission(this)) {
+            UpdateManager.markNotificationPermissionAsked(this);
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_UPDATE_NOTIFICATIONS);
+        }
+    }
+
+    private void maybePromptReadyUpdate() {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (UpdateManager.getPhase() != UpdateManager.Phase.READY) {
+            return;
+        }
+        if (this.activeUpdateDialog != null && this.activeUpdateDialog.isShowing()) {
+            return;
+        }
+        String version = UpdateManager.getPhaseVersion();
+        if (version == null || version.equals(this.promptedReadyVersion)) {
+            return;
+        }
+        if (version.equals(UpdateManager.postponedVersion(this))) {
+            return;
+        }
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.content_frame);
+        if (current instanceof FragmentAbout) {
+            return;
+        }
+        this.promptedReadyVersion = version;
+        showReadyUpdateDialog(version);
+    }
+
+    private void showReadyUpdateDialog(final String version) {
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Update ready")
+                .setMessage("A newer version v" + version + " is available.")
+                .setPositiveButton("Install", (d, which) -> {
+                    Intent intent = new Intent(MainActivity.this, SplashActivity.class)
+                            .setAction(UpdateManager.ACTION_INSTALL_UPDATE)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                            .putExtra(UpdateManager.EXTRA_VERSION, version);
+                    startActivity(intent);
+                })
+                .setNegativeButton("Later", (d, which) -> UpdateManager.postponeUpdate(this, version))
+                .setNeutralButton("Skip this version", (d, which) -> UpdateManager.skipVersion(this, version))
+                .setOnCancelListener(d -> UpdateManager.postponeUpdate(this, version))
+                .create();
+        dialog.setOnDismissListener(d -> {
+            if (this.activeUpdateDialog == dialog) {
+                this.activeUpdateDialog = null;
+            }
+        });
+        this.activeUpdateDialog = dialog;
+        dialog.show();
+    }
 
     private void setData() {
         if (this.prefManager.getInApp() != null) {
@@ -578,6 +653,25 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
         UpdateManager.cleanupAfterInstall(this);
         UpdateManager.loadReadyIfNeeded(this);
         UpdateManager.maybeAutoCheck(this);
+        maybeRequestUpdateNotificationPermission();
+        this.updatePromptHandler.removeCallbacks(this.updatePromptPoller);
+        this.updatePromptHandler.post(this.updatePromptPoller);
+    }
+
+    @Override
+    protected void onPause() {
+        this.updatePromptHandler.removeCallbacks(this.updatePromptPoller);
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        this.updatePromptHandler.removeCallbacks(this.updatePromptPoller);
+        if (this.activeUpdateDialog != null) {
+            this.activeUpdateDialog.dismiss();
+            this.activeUpdateDialog = null;
+        }
+        super.onDestroy();
     }
 
 
