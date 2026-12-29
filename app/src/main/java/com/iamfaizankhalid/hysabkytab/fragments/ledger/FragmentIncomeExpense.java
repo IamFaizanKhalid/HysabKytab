@@ -263,7 +263,7 @@ public class FragmentIncomeExpense extends BaseFragment implements CategoriesAda
             FragmentActivity activity = FragmentIncomeExpense.this.getActivity();
             List<Hkb_account> list = (List<Hkb_account>) hkbCategory;
             FragmentIncomeExpense host = FragmentIncomeExpense.this;
-            AccountsAdapter accountsAdapter = new AccountsAdapter(activity, list, host::setAccTypePerson, null, 0, null, host.trueValue);
+            AccountsAdapter accountsAdapter = new AccountsAdapter(activity, list, host::setTransferSourceAccount, null, 0, null, host.trueValue);
             FragmentIncomeExpense.this.recyclerView.setLayoutManager(new LinearLayoutManager(FragmentIncomeExpense.this.getActivity(), 0, false));
             FragmentIncomeExpense.this.recyclerView.setAdapter(accountsAdapter);
             if (FragmentIncomeExpense.this.voucher == null) {
@@ -669,6 +669,16 @@ public class FragmentIncomeExpense extends BaseFragment implements CategoriesAda
             TransactionActivity.amountText = this.editText.getText().toString();
             BaseActivity.pushFragment(fragmentTransactionDetail);
         }
+    }
+
+    private void setTransferSourceAccount(String accText, String title, int clickValue, Boolean bool) {
+        if (clickValue >= 0) {
+            this.categoryId = Long.parseLong(accText);
+            this.categroryname = title;
+            ViewUtils.hideSoftKeyboard(getActivity());
+            return;
+        }
+        setAccTypePerson(accText, title, clickValue, bool);
     }
 
     @Override
